@@ -1,0 +1,42 @@
+{
+  "id": "gym",
+  "name": "Movement Gym",
+  "spawn": [0, 1.25, 0],
+  "killY": -8,
+  "cameraRail": [
+    [-2, 6.2, 13.4],
+    [10, 6.2, 13.4],
+    [20, 7.0, 13.8],
+    [32, 6.4, 13.6],
+    [46, 6.2, 13.4]
+  ],
+  "objects": [
+    { "type": "block", "position": [0, 0, 0], "size": [12, 1, 8], "material": "greybox" },
+    { "type": "crate", "id": "gym-crate", "position": [2.4, 1.0, 2.2] },
+    { "type": "collectabell", "id": "gym-bell-1", "position": [-2, 1.4, 0] },
+    { "type": "collectabell", "id": "gym-bell-2", "position": [3.5, 1.4, -1.5] },
+    { "type": "block", "position": [16.5, 0, 0], "size": [6, 1, 7], "material": "greybox" },
+    {
+      "type": "movingPlatform",
+      "id": "gym-mover",
+      "position": [11.2, 0.45, 0],
+      "size": [2.6, 0.4, 2.6],
+      "waypoints": [[11.2, 0.45, -2.4], [11.2, 0.45, 2.4]],
+      "speed": 2.4,
+      "material": "wood"
+    },
+    { "type": "bouncePad", "id": "gym-bounce", "position": [16.5, 0.64, 0], "impulse": 16.5, "material": "buttonRed" },
+    { "type": "block", "position": [21.5, 3.1, 0], "size": [5, 0.8, 5], "material": "cardboard" },
+    { "type": "orb", "id": "gym-orb-1", "position": [21.5, 4.3, 0] },
+    { "type": "crumble", "id": "gym-crumble-1", "position": [25.6, 3.1, 0], "size": [2.2, 0.45, 2.2], "delayMs": 700, "respawnMs": 2400, "material": "cardboard" },
+    { "type": "crumble", "id": "gym-crumble-2", "position": [28.2, 3.1, 0], "size": [2.2, 0.45, 2.2], "delayMs": 700, "respawnMs": 2400, "material": "cardboard" },
+    { "type": "block", "position": [32.2, 3.1, 0], "size": [4.2, 0.8, 4.2], "material": "feltGreen" },
+    { "type": "block", "position": [32.2, 0, 0], "size": [8, 1, 8], "material": "greybox" },
+    { "type": "switch", "id": "gym-switch", "position": [31.2, 0.58, 2.4], "target": "gym-door", "mode": "latch", "material": "buttonRed" },
+    { "type": "door", "id": "gym-door", "position": [35.4, 1.6, 0], "size": [0.5, 2.4, 4.2], "material": "wood" },
+    { "type": "block", "position": [40.5, 0, 0], "size": [10, 1, 8], "material": "greybox" },
+    { "type": "checkpoint", "id": "gym-cp", "position": [39.2, 0.5, 0] },
+    { "type": "collectabell", "id": "gym-bell-3", "position": [42.5, 1.4, 1.2] },
+    { "type": "finish", "id": "gym-finish", "position": [44.2, 0.7, 0] }
+  ]
+}

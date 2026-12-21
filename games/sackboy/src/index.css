@@ -1,0 +1,89 @@
+:root {
+  color: #3b2a1d;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: #c9b08a;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+canvas { display: block; }
+
+.hud, .tuning {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hud {
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hud-card, .tuning-card {
+  pointer-events: auto;
+  background: rgba(255, 244, 224, 0.88);
+  border: 2px solid #8a6239;
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 8px 20px rgba(70, 42, 18, 0.18);
+}
+
+.hud-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.hud strong { font-size: 16px; }
+
+.hud button, .tuning button, .hud select {
+  pointer-events: auto;
+  border: 2px solid #8a6239;
+  background: #f3d7a8;
+  color: #3b2a1d;
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.tuning {
+  right: 16px;
+  bottom: 16px;
+  width: min(320px, calc(100vw - 32px));
+}
+
+.tuning-card label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.tuning-card input[type="range"] { width: 100%; grid-column: 1 / -1; }
+
+.banner {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translateX(-50%);
+  background: rgba(255, 244, 224, 0.94);
+  border: 3px solid #8a6239;
+  border-radius: 18px;
+  padding: 16px 22px;
+  text-align: center;
+  z-index: 3;
+}
