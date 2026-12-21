@@ -1,0 +1,37 @@
+node_modules/
+dist/
+.vite/
+coverage/
+*.local
+.DS_Store
+
+# lockfiles (token-efficient handoff; regenerate with npm install)
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lockb
+
+# binary 3D / texture / audio assets
+*.glb
+*.gltf
+*.fbx
+*.obj
+*.bin
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.hdr
+*.exr
+*.ktx
+*.ktx2
+*.basis
+*.mp3
+*.ogg
+*.wav
+*.flac
+*.aac
+
+# never index unrelated design docs from this project
+../../design-systems/

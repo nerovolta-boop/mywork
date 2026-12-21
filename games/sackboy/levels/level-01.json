@@ -1,0 +1,53 @@
+{
+  "id": "level-01",
+  "name": "Cardboard Gardens",
+  "spawn": [0, 1.25, 0],
+  "killY": -8,
+  "cameraRail": [
+    [-2, 6.3, 13.6],
+    [12, 6.3, 13.6],
+    [22, 7.1, 14.0],
+    [34, 6.5, 13.8],
+    [48, 6.3, 13.6],
+    [60, 6.2, 13.4]
+  ],
+  "objects": [
+    { "type": "block", "position": [0, 0, 0], "size": [10, 1, 8], "material": "feltGreen" },
+    { "type": "collectabell", "id": "l1-bell-1", "position": [-1.5, 1.4, 1.4] },
+    { "type": "collectabell", "id": "l1-bell-2", "position": [2.2, 1.4, -1.6] },
+    { "type": "block", "position": [18.5, 0, 0], "size": [6, 1, 7], "material": "cardboard" },
+    {
+      "type": "movingPlatform",
+      "id": "l1-mover-a",
+      "position": [9.2, 0.5, -1.6],
+      "size": [2.4, 0.4, 2.4],
+      "waypoints": [[9.2, 0.5, -1.6], [12.4, 0.5, 1.6]],
+      "speed": 2.1,
+      "material": "wood"
+    },
+    {
+      "type": "movingPlatform",
+      "id": "l1-mover-b",
+      "position": [14.6, 0.7, 1.4],
+      "size": [2.4, 0.4, 2.4],
+      "waypoints": [[14.6, 0.7, 1.4], [14.6, 1.6, -1.8]],
+      "speed": 1.8,
+      "material": "wood"
+    },
+    { "type": "bouncePad", "id": "l1-bounce", "position": [18.5, 0.64, 0], "impulse": 17, "material": "buttonRed" },
+    { "type": "block", "position": [23.4, 3.2, 0], "size": [4.4, 0.8, 4.4], "material": "burlap" },
+    { "type": "orb", "id": "l1-orb-1", "position": [23.4, 4.4, 0] },
+    { "type": "crumble", "id": "l1-crumble-1", "position": [27.2, 3.2, 0], "size": [2.1, 0.45, 2.1], "material": "cardboard" },
+    { "type": "crumble", "id": "l1-crumble-2", "position": [29.7, 3.2, 0], "size": [2.1, 0.45, 2.1], "material": "cardboard" },
+    { "type": "block", "position": [34, 3.2, 0], "size": [4.6, 0.8, 5], "material": "feltGreen" },
+    { "type": "block", "position": [34, 0, 0], "size": [10, 1, 9], "material": "cardboard" },
+    { "type": "crate", "id": "l1-crate", "position": [32.2, 1.0, 2.4] },
+    { "type": "switch", "id": "l1-switch", "position": [35.6, 0.58, 2.6], "target": "l1-bridge", "mode": "hold", "material": "buttonRed" },
+    { "type": "bridge", "id": "l1-bridge", "position": [41.6, 0.2, 0], "size": [6.8, 0.45, 2.6], "material": "wood" },
+    { "type": "checkpoint", "id": "l1-cp", "position": [34, 0.5, -2.4] },
+    { "type": "block", "position": [48.5, 0, 0], "size": [8, 1, 8], "material": "feltGreen" },
+    { "type": "collectabell", "id": "l1-bell-3", "position": [47.2, 1.4, 1.5] },
+    { "type": "orb", "id": "l1-orb-2", "position": [49.6, 1.6, -1.4] },
+    { "type": "finish", "id": "l1-finish", "position": [51.2, 0.7, 0] }
+  ]
+}
