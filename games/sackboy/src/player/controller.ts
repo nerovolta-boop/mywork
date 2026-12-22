@@ -8,7 +8,7 @@ import { pollInput } from '../engine/input'
 import { consumeBounce } from '../engine/intents'
 import { PHYSICS_TIMESTEP } from '../engine/physics'
 import { getGameState, runtime, setPlayerStateIfChanged } from '../engine/store'
-import { getPlatform } from '../level/registry'
+import { getCrates, getPlatform } from '../level/registry'
 
 type Refs = {
   body: RefObject<RapierRigidBody | null>
@@ -85,7 +85,12 @@ export function usePlayerController({ body, collider }: Refs) {
       dz = 0
     }
 
-    ctrl.computeColliderMovement(col, { x: dx, y: dy, z: dz }, undefined, undefined, (hit) => hit.parent()?.handle !== rb.handle)
+    const carriedId = getGameState().carryingId
+    const carriedHandle = carriedId ? getCrates().find((c) => c.id === carriedId)?.body.handle : undefined
+    ctrl.computeColliderMovement(col, { x: dx, y: dy, z: dz }, undefined, undefined, (hit) => {
+      const h = hit.parent()?.handle
+      return h !== rb.handle && h !== carriedHandle
+    })
     const movement = ctrl.computedMovement()
     let px = 0
     let py = 0
