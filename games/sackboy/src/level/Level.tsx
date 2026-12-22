@@ -6,15 +6,16 @@ import { Crate } from './prefabs/Crate'
 import { CrumbleBlock } from './prefabs/CrumbleBlock'
 import { FinishPodium } from './prefabs/FinishPodium'
 import { MovingPlatform } from './prefabs/MovingPlatform'
+import { PatrolEnemy } from './prefabs/PatrolEnemy'
+import { SpikeHazard } from './prefabs/SpikeHazard'
 import { Gate, SwitchPad } from './prefabs/SwitchDoor'
-import { objectKey } from './loader'
+import { buildSpawnList } from './loader'
 import type { LevelDef } from './schema'
 
 export function LevelObjects({ def }: { def: LevelDef }) {
   return (
     <>
-      {def.objects.map((object, index) => {
-        const key = objectKey(object, index)
+      {buildSpawnList(def).map(({ key, object }) => {
         switch (object.type) {
           case 'block':
             return <Block key={key} position={object.position} size={object.size} material={object.material} />
@@ -67,6 +68,28 @@ export function LevelObjects({ def }: { def: LevelDef }) {
             return <Crate key={key} id={object.id} position={object.position} />
           case 'finish':
             return <FinishPodium key={key} position={object.position} />
+          case 'patrolEnemy':
+            return (
+              <PatrolEnemy
+                key={key}
+                id={key}
+                position={object.position}
+                waypoints={object.waypoints}
+                speed={object.speed}
+                material={object.material}
+              />
+            )
+          case 'spikeHazard':
+            return (
+              <SpikeHazard
+                key={key}
+                position={object.position}
+                size={object.size}
+                periodMs={object.periodMs}
+                activeMs={object.activeMs}
+                material={object.material}
+              />
+            )
           default:
             return null
         }

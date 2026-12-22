@@ -21,6 +21,7 @@ export type GameState = {
 
 export const runtime = {
   playerPos: { x: 0, y: 1.2, z: 0 } as Vec3,
+  playerVelY: 0,
   facing: 0,
   cameraForward: { x: 0, y: 0, z: -1 } as Vec3,
   cameraRight: { x: 1, y: 0, z: 0 } as Vec3,
@@ -65,6 +66,7 @@ export function setPlayerStateIfChanged(next: PlayerStateName): void {
 
 export function resetLevelProgress(spawn: Vec3, bellsTotal: number, orbsTotal: number, killY: number): void {
   runtime.playerPos = { ...spawn }
+  runtime.playerVelY = 0
   runtime.facing = 0
   runtime.killY = killY
   state = {
