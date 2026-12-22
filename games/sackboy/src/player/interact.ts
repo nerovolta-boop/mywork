@@ -21,9 +21,9 @@ export function applyCarry(sim: PlayerSim): void {
   if (!crate) return
   crate.body.setBodyType(2, true)
   crate.body.setNextKinematicTranslation({
-    x: sim.position.x + Math.sin(sim.facing) * 0.85,
-    y: sim.position.y + 0.35,
-    z: sim.position.z + Math.cos(sim.facing) * 0.85,
+    x: sim.position.x + Math.sin(sim.facing) * 0.9,
+    y: sim.position.y + 0.16,
+    z: sim.position.z + Math.cos(sim.facing) * 0.9,
   })
 }
 
@@ -64,10 +64,11 @@ export function handleEvents(sim: PlayerSim, events: PlayerEvent[]): PlayerSim {
       const crate = getCrates().find((item) => item.id === id)
       if (crate) {
         crate.body.setBodyType(0, true)
+        crate.body.setLinvel({ x: 0, y: 0, z: 0 }, true)
         crate.body.applyImpulse(
           {
             x: Math.sin(next.facing) * liveConfig.throwImpulse,
-            y: 3.2,
+            y: 3.4,
             z: Math.cos(next.facing) * liveConfig.throwImpulse,
           },
           true,

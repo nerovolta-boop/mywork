@@ -1,30 +1,77 @@
 import { useEffect, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { CapsuleCollider, RigidBody, type RapierCollider, type RapierRigidBody } from '@react-three/rapier'
-import type { Group } from 'three'
-import { getMaterial } from '../art/materials'
+import type { Group, Mesh } from 'three'
+import { bindSlapAudioUnlock } from '../art/slapSound'
 import { getGameState, runtime } from '../engine/store'
 import { liveConfig } from './config'
 import { usePlayerController } from './controller'
 import { DropShadow } from './DropShadow'
+import { PlushMesh, type PlushRigRefs } from './PlushMesh'
+import { createPlushAnimState, triggerPlushGrabAttempt, updatePlushRig } from './plushAnim'
 
 export function Player() {
   const body = useRef<RapierRigidBody>(null)
   const collider = useRef<RapierCollider>(null)
   const visual = useRef<Group>(null)
-  usePlayerController({ body, collider })
+  const squashGroup = useRef<Group>(null)
+  const tumbleGroup = useRef<Group>(null)
+  const headGroup = useRef<Group>(null)
+  const leftArm = useRef<Group>(null)
+  const rightArm = useRef<Group>(null)
+  const leftSleeve = useRef<Mesh>(null)
+  const rightSleeve = useRef<Mesh>(null)
+  const leftHand = useRef<Group>(null)
+  const rightHand = useRef<Group>(null)
+  const slapSwoosh = useRef<Mesh>(null)
+  const leftLeg = useRef<Group>(null)
+  const rightLeg = useRef<Group>(null)
+  const zipperPull = useRef<Group>(null)
+
+  const rigRefs: PlushRigRefs = {
+    squashGroup,
+    tumbleGroup,
+    headGroup,
+    leftArm,
+    rightArm,
+    leftSleeve,
+    rightSleeve,
+    leftHand,
+    rightHand,
+    slapSwoosh,
+    leftLeg,
+    rightLeg,
+    zipperPull,
+  }
+
+  const simRef = usePlayerController({ body, collider })
   const spawn = getGameState().spawn
+  const anim = useRef(createPlushAnimState())
+
+  useEffect(() => {
+    const unbindAudio = bindSlapAudioUnlock()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code === 'KeyE' && !e.repeat) {
+        triggerPlushGrabAttempt(anim.current, Boolean(simRef.current?.carrying))
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      unbindAudio()
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [simRef])
 
   useEffect(() => {
     const rb = body.current
     if (rb) rb.setTranslation(spawn, true)
   }, [spawn])
 
-  useFrame(() => {
+  useFrame((_, rawDt) => {
+    const dt = Math.min(0.05, rawDt)
     if (!visual.current) return
     visual.current.rotation.y = runtime.facing
-    const rolling = getGameState().playerState === 'Roll'
-    visual.current.scale.set(rolling ? 1.15 : 1, rolling ? 0.72 : 1, rolling ? 1.15 : 1)
+    updatePlushRig(anim.current, rigRefs, simRef.current, getGameState().playerState, dt)
   })
 
   return (
@@ -38,20 +85,7 @@ export function Player() {
       >
         <CapsuleCollider ref={collider} args={[liveConfig.halfHeight, liveConfig.radius]} />
         <group ref={visual}>
-          <mesh castShadow position={[0, -0.05, 0]} material={getMaterial('burlap')}>
-            <capsuleGeometry args={[0.36, 0.42, 6, 12]} />
-          </mesh>
-          <mesh position={[0, 0.18, 0.28]} material={getMaterial('buttonRed')}>
-            <boxGeometry args={[0.08, 0.42, 0.04]} />
-          </mesh>
-          <mesh position={[-0.12, 0.22, 0.3]}>
-            <sphereGeometry args={[0.07, 12, 12]} />
-            <meshStandardMaterial color="#2b2118" />
-          </mesh>
-          <mesh position={[0.12, 0.22, 0.3]}>
-            <sphereGeometry args={[0.07, 12, 12]} />
-            <meshStandardMaterial color="#2b2118" />
-          </mesh>
+          <PlushMesh refs={rigRefs} />
         </group>
       </RigidBody>
       <DropShadow body={body} collider={collider} />

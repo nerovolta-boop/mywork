@@ -1,4 +1,5 @@
-import { Color, MeshStandardMaterial } from 'three'
+import { Color, MeshPhysicalMaterial, MeshStandardMaterial } from 'three'
+import { getProceduralTextures } from './proceduralTextures'
 
 export type MaterialKey = 'cardboard' | 'feltGreen' | 'burlap' | 'wood' | 'buttonRed' | 'greybox'
 
@@ -6,15 +7,16 @@ type CraftSpec = {
   color: string
   roughness: number
   metalness: number
+  glossyLacquer?: boolean
 }
 
 const SPECS: Record<MaterialKey, CraftSpec> = {
-  cardboard: { color: '#c4a06a', roughness: 0.92, metalness: 0.02 },
-  feltGreen: { color: '#5f8f4e', roughness: 0.98, metalness: 0 },
-  burlap: { color: '#b08958', roughness: 0.95, metalness: 0 },
-  wood: { color: '#8d5a32', roughness: 0.78, metalness: 0.04 },
-  buttonRed: { color: '#c44536', roughness: 0.45, metalness: 0.08 },
-  greybox: { color: '#b7b1a6', roughness: 0.86, metalness: 0.02 },
+  cardboard: { color: '#c8a069', roughness: 1, metalness: 0.02 },
+  feltGreen: { color: '#60924e', roughness: 1, metalness: 0 },
+  burlap: { color: '#ba915c', roughness: 1, metalness: 0 },
+  wood: { color: '#a87042', roughness: 1, metalness: 0.03 },
+  buttonRed: { color: '#ce3e30', roughness: 1, metalness: 0.06, glossyLacquer: true },
+  greybox: { color: '#b0aaa0', roughness: 1, metalness: 0.02 },
 }
 
 const cache = new Map<MaterialKey, MeshStandardMaterial>()
@@ -28,12 +30,28 @@ export function isMaterialKey(value: string): value is MaterialKey {
 export function getMaterial(key: MaterialKey = 'greybox'): MeshStandardMaterial {
   const cached = cache.get(key)
   if (cached) return cached
+
   const spec = SPECS[key]
-  const material = new MeshStandardMaterial({
-    color: new Color(spec.color),
+  const maps = getProceduralTextures(key)
+  const baseParams = {
+    color: new Color('#ffffff'),
+    map: maps.map,
+    normalMap: maps.normalMap,
+    normalScale: maps.normalScale,
+    roughnessMap: maps.roughnessMap,
     roughness: spec.roughness,
     metalness: spec.metalness,
-  })
+  }
+
+  const material: MeshStandardMaterial = spec.glossyLacquer
+    ? new MeshPhysicalMaterial({
+        ...baseParams,
+        clearcoat: 0.9,
+        clearcoatRoughness: 0.1,
+        reflectivity: 0.9,
+      })
+    : new MeshStandardMaterial(baseParams)
+
   cache.set(key, material)
   return material
 }
