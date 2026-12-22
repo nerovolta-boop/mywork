@@ -3,12 +3,15 @@ import { useFrame } from '@react-three/fiber'
 import { CapsuleCollider, RigidBody, type RapierCollider, type RapierRigidBody } from '@react-three/rapier'
 import type { Group, Mesh } from 'three'
 import { bindSlapAudioUnlock } from '../art/slapSound'
-import { getGameState, runtime } from '../engine/store'
+import { consumeHazardRespawn } from '../engine/intents'
+import { getGameState, runtime, setGameState } from '../engine/store'
+import { getCrates } from '../level/registry'
 import { liveConfig } from './config'
 import { usePlayerController } from './controller'
 import { DropShadow } from './DropShadow'
 import { PlushMesh, type PlushRigRefs } from './PlushMesh'
 import { createPlushAnimState, triggerPlushGrabAttempt, updatePlushRig } from './plushAnim'
+import { requestRespawn } from './state'
 
 export function Player() {
   const body = useRef<RapierRigidBody>(null)
@@ -69,9 +72,22 @@ export function Player() {
 
   useFrame((_, rawDt) => {
     const dt = Math.min(0.05, rawDt)
+    const sim = simRef.current
+    if (sim) {
+      runtime.playerVelY = sim.velocity.y
+      if (consumeHazardRespawn() && sim.state !== 'Respawn') {
+        const carriedId = getGameState().carryingId
+        if (carriedId) {
+          getCrates().find((c) => c.id === carriedId)?.body.setBodyType(0, true)
+          setGameState({ carryingId: null })
+        }
+        Object.assign(sim, requestRespawn(sim, liveConfig))
+        setGameState({ playerState: 'Respawn' })
+      }
+    }
     if (!visual.current) return
     visual.current.rotation.y = runtime.facing
-    updatePlushRig(anim.current, rigRefs, simRef.current, getGameState().playerState, dt)
+    updatePlushRig(anim.current, rigRefs, sim, getGameState().playerState, dt)
   })
 
   return (

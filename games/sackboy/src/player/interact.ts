@@ -1,6 +1,6 @@
 import type { RapierRigidBody } from '@react-three/rapier'
 import { liveConfig } from './config'
-import { getCrates, getSwitches } from '../level/registry'
+import { getCrates, getEnemies, getSwitches } from '../level/registry'
 import { getGameState, setGameState } from '../engine/store'
 import type { PlayerEvent, PlayerSim } from './state'
 
@@ -38,6 +38,15 @@ function slapNearby(sim: PlayerSim): void {
     { x: Math.sin(sim.facing) * 6, y: 2.2, z: Math.cos(sim.facing) * 6 },
     true,
   )
+  for (const enemy of getEnemies()) {
+    if (!enemy.isAlive()) continue
+    const ep = enemy.getPosition()
+    const distOrigin = Math.hypot(ep.x - origin.x, ep.z - origin.z)
+    const distBody = Math.hypot(ep.x - sim.position.x, ep.z - sim.position.z)
+    if ((distOrigin <= liveConfig.slapRange || distBody <= 1.25) && Math.abs(ep.y - sim.position.y) < 1.35) {
+      enemy.defeat()
+    }
+  }
   const state = getGameState()
   let switches = state.switches
   for (const pad of getSwitches()) {
